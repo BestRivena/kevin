@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多AI-Agent管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 多AI-Agent管理系统</h1>
+            <p class="subtitle">智能任务分配与Agent管理平台</p>
+        </header>
+
+        <div class="stats-container" id="statsContainer">
+            <div class="stat-card">
+                <div class="stat-value" id="totalAgents">0</div>
+                <div class="stat-label">Agent总数</div>
+            </div>
+            <div class="stat-card idle">
+                <div class="stat-value" id="idleAgents">0</div>
+                <div class="stat-label">空闲</div>
+            </div>
+            <div class="stat-card busy">
+                <div class="stat-value" id="busyAgents">0</div>
+                <div class="stat-label">忙碌</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalTasks">0</div>
+                <div class="stat-label">任务总数</div>
+            </div>
+            <div class="stat-card completed">
+                <div class="stat-value" id="completedTasks">0</div>
+                <div class="stat-label">已完成</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Agent管理</h2>
+                    <button class="btn btn-primary" onclick="showAddAgentModal()">+ 添加Agent</button>
+                </div>
+                <div class="agent-list" id="agentList">
+                    <p class="empty-state">暂无Agent，请点击右上角添加</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>任务管理</h2>
+                    <button class="btn btn-primary" onclick="showAddTaskModal()">+ 创建任务</button>
+                </div>
+                <div class="task-list" id="taskList">
+                    <p class="empty-state">暂无任务，请点击右上角创建</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="addAgentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加新Agent</h3>
+                <button class="close-btn" onclick="closeModal('addAgentModal')">&times;</button>
+            </div>
+            <form id="addAgentForm">
+                <div class="form-group">
+                    <label>Agent名称</label>
+                    <input type="text" id="agentName" required placeholder="例如：助手A">
+                </div>
+                <div class="form-group">
+                    <label>角色</label>
+                    <select id="agentRole" required>
+                        <option value="客服">客服</option>
+                        <option value="数据分析">数据分析</option>
+                        <option value="代码生成">代码生成</option>
+                        <option value="内容创作">内容创作</option>
+                        <option value="翻译">翻译</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>描述</label>
+                    <textarea id="agentDesc" placeholder="可选描述"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">创建Agent</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="addTaskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>创建新任务</h3>
+                <button class="close-btn" onclick="closeModal('addTaskModal')">&times;</button>
+            </div>
+            <form id="addTaskForm">
+                <div class="form-group">
+                    <label>任务标题</label>
+                    <input type="text" id="taskTitle" required placeholder="例如：分析销售数据">
+                </div>
+                <div class="form-group">
+                    <label>任务描述</label>
+                    <textarea id="taskDesc" placeholder="可选描述"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>优先级</label>
+                    <select id="taskPriority">
+                        <option value="low">低</option>
+                        <option value="medium" selected>中</option>
+                        <option value="high">高</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>分配给Agent（可选）</label>
+                    <select id="taskAgent">
+                        <option value="">自动分配</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">创建任务</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
